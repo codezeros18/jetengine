@@ -1,0 +1,13 @@
+fd,target,model,eval_against,MAE,RMSE,R2,NASA
+FD001,RUL,RandomForest,raw_test_RUL,18.06,25.05,0.6365,5230.6
+FD001,RUL_clipped,HistGradientBoosting,raw_test_RUL,12.02,15.81,0.8553,430.5
+FD001,RUL_clipped,HistGradientBoosting,clipped_test_RUL,10.95,14.77,0.8642,401.8
+FD002,RUL,HistGradientBoosting,raw_test_RUL,23.55,31.16,0.6642,43236.1
+FD002,RUL_clipped,HistGradientBoosting,raw_test_RUL,21.13,29.08,0.7076,9952.5
+FD002,RUL_clipped,HistGradientBoosting,clipped_test_RUL,13.72,18.2,0.8203,1848.6
+FD003,RUL,RandomForest,raw_test_RUL,22.63,33.99,0.3256,546268.6
+FD003,RUL_clipped,HistGradientBoosting,raw_test_RUL,12.4,16.31,0.8448,560.1
+FD003,RUL_clipped,HistGradientBoosting,clipped_test_RUL,10.84,14.7,0.8591,507.1
+FD004,RUL,RandomForest,raw_test_RUL,30.9,41.39,0.4236,2166997.2
+FD004,RUL_clipped,HistGradientBoosting,raw_test_RUL,22.75,30.26,0.6919,7580.3
+FD004,RUL_clipped,HistGradientBoosting,clipped_test_RUL,14.14,18.82,0.8082,2141.6

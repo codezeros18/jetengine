@@ -1,0 +1,23 @@
+flowchart TD
+    A["Load Raw C-MAPSS Data<br/>FD001 · FD002 · FD003 · FD004<br/>(space-separated, no header)"]
+    B["Assign Column Names<br/>unit_number, cycle,<br/>setting_1–3, sensor_1–21"]
+    C["Compute max_cycle per Engine<br/>(training partition only)<br/>used only for RUL label — never a model input"]
+    D["Engine-Based Train / Validation Split<br/>80% train engines · 20% val engines<br/>random_state = 42 · no row-level mixing"]
+    E["Sensor Quality Analysis<br/>on training-partition rows ONLY<br/>Variance threshold = 1e-8"]
+    F["Drop Constant Sensors<br/>FD001: 7 cols · FD003: 6 cols<br/>FD002 / FD004: none"]
+    G["RUL Labeling<br/>RUL = max_cycle − t<br/>RUL_clipped = min(RUL, 125)"]
+    H["Cutoff Feature Engineering<br/>For each (engine, cutoff_t):<br/>last · mean · std · slope<br/>windows W ∈ {5, 10, 20}<br/>One row per (engine, cutoff) pair"]
+    I["Fit StandardScaler<br/>on training-partition<br/>cutoff features ONLY"]
+    J["Transform Features<br/>Train → fit + transform<br/>Val → transform only<br/>Test → transform only (no refit)"]
+    K["Train 12 Regression Models<br/>Linear: LR, Ridge, Lasso, ElasticNet<br/>Ensemble: RF, ExtraTrees<br/>Boosting: HGB, XGBoost, LightGBM, CatBoost<br/>SimpleEnsemble: avg of 5 strong learners"]
+    L["Evaluate on Validation Set<br/>RMSE · MAE · R² · NASA Score<br/>Test RUL NOT accessed here"]
+    M["Select Best Model<br/>by Validation RMSE only<br/>Test RUL still not accessed"]
+    N["Test Diagnostic<br/>Load RUL_FDxxx.txt<br/>Post-selection evaluation only<br/>does not influence model selection"]
+
+    A --> B --> C --> D --> E --> F --> G --> H --> I --> J --> K --> L --> M --> N
+
+    style D fill:#d4edda,stroke:#28a745,color:#000
+    style I fill:#d4edda,stroke:#28a745,color:#000
+    style E fill:#d4edda,stroke:#28a745,color:#000
+    style M fill:#cce5ff,stroke:#004085,color:#000
+    style N fill:#fff3cd,stroke:#856404,color:#000

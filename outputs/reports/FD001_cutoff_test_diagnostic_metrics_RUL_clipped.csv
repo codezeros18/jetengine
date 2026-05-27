@@ -1,0 +1,3 @@
+fd,target,model,eval_against,MAE,RMSE,R2,NASA
+FD001,RUL_clipped,HistGradientBoosting,raw_test_RUL,12.02,15.81,0.8553,430.5
+FD001,RUL_clipped,HistGradientBoosting,clipped_test_RUL,10.95,14.77,0.8642,401.8

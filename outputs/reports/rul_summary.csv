@@ -1,0 +1,5 @@
+fd,train_rows,train_engines,test_engines,train_rul_min,train_rul_mean,train_rul_max,test_rul_min,test_rul_mean,test_rul_max
+FD001,20631,100,100,0,107.81,361,7,75.52,145
+FD002,53759,260,259,0,108.15,377,6,81.19,194
+FD003,24720,100,100,0,138.08,524,6,75.32,145
+FD004,61249,249,248,0,133.31,542,6,86.55,195

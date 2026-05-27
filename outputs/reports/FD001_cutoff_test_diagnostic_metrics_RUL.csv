@@ -1,0 +1,2 @@
+fd,target,model,eval_against,MAE,RMSE,R2,NASA
+FD001,RUL,RandomForest,raw_test_RUL,18.06,25.05,0.6365,5230.6

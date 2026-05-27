@@ -1,0 +1,15 @@
+# Project path configuration for NASA C-MAPSS RUL Prediction
+# All paths are relative to the CMaps/ project root.
+
+raw_data_dir: data/raw/cmapss
+
+fd001_dir: data/raw/cmapss/FD001
+fd002_dir: data/raw/cmapss/FD002
+fd003_dir: data/raw/cmapss/FD003
+fd004_dir: data/raw/cmapss/FD004
+
+outputs_dir: outputs
+figures_dir: outputs/figures
+reports_dir: outputs/reports
+models_dir:  outputs/models
+predictions_dir: outputs/predictions

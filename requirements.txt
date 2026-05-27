@@ -1,0 +1,12 @@
+pandas
+numpy
+scikit-learn
+matplotlib
+pyyaml
+joblib
+jupyter
+ipykernel
+
+# Optional — uncomment when needed:
+# xgboost
+# lightgbm
